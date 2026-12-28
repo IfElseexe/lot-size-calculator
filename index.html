@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lot Size Calculator for Forex, Gold and Crypto</title>
+<meta name="description" content="Work out how many lots to trade from your balance, risk and stop loss. Covers forex, metals and crypto in 11 account currencies.">
+<meta name="theme-color" content="#1d3bc4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d3bc4'/%3E%3Cpath d='M9 7v18h15v-5H15V7z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="entry">
+    <header>
+      <h1>Lot size calculator</h1>
+      <p>Enter your risk and stop loss to see how many lots to trade.</p>
+    </header>
+
+    <form id="form" novalidate autocomplete="off">
+      <div class="field">
+        <label for="pair">Pair</label>
+        <div class="combo">
+          <input id="pair" type="text" role="combobox" aria-expanded="false" aria-controls="pair-list" aria-autocomplete="list" placeholder="Search EUR, yen, gold, BTC" spellcheck="false">
+          <div id="pair-list" role="listbox" aria-label="Pairs" hidden></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="balance">Account balance</label>
+          <input id="balance" inputmode="decimal" placeholder="1000">
+        </div>
+        <div class="field narrow">
+          <label for="currency">Currency</label>
+          <select id="currency"></select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="risk">Risk (%)</label>
+          <input id="risk" inputmode="decimal" placeholder="1">
+        </div>
+        <div class="field">
+          <label for="stop" id="stop-label">Stop loss (pips)</label>
+          <input id="stop" inputmode="decimal" placeholder="20" aria-describedby="stop-note">
+        </div>
+      </div>
+      <p class="note" id="stop-note"></p>
+
+      <div class="field" id="rate-field" hidden>
+        <label for="rate" id="rate-label"></label>
+        <input id="rate" inputmode="decimal" aria-describedby="rate-note">
+        <p class="note" id="rate-note"></p>
+      </div>
+
+      <details>
+        <summary id="spec-summary"></summary>
+        <div class="row">
+          <div class="field" id="pip-field">
+            <label for="pip">Pip size</label>
+            <input id="pip" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="contract">Units in 1 lot</label>
+            <input id="contract" inputmode="decimal">
+          </div>
+        </div>
+        <p class="note">Brokers differ, mostly on metals and crypto. In MT5, right-click the symbol and open Specification to check. Changes are saved for this pair. <button type="button" id="reset">Reset to default</button></p>
+      </details>
+    </form>
+  </div>
+
+  <aside aria-label="Result">
+    <div class="answer" aria-live="polite">
+      <p class="lots"><output id="lots" for="pair balance currency risk stop rate pip contract"></output></p>
+      <p id="loss"></p>
+      <div class="bar" id="bar" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="working">
+      <dl id="details"></dl>
+      <p>Lots are rounded down so a normal stop-out stays inside your risk. Spread, commission and slippage are not included.</p>
+      <p><a href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a>, updated once a day.</p>
+    </div>
+  </aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
